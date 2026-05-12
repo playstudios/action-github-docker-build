@@ -107,7 +107,14 @@ See the [actions tab](https://github.com/actions/javascript-action/actions) for 
 After testing you can [create a v1 tag](https://github.com/actions/toolkit/blob/master/docs/action-versioning.md) to reference the stable and tested action
 
 ```yaml
-uses: actions/typescript-action@v1
+uses: playstudios/action-github-docker-build@v2
 with:
-  milliseconds: 1000
+  registry: my-registry.example.com/my-image
+  tag: ${{ github.sha }}
+  username: ${{ secrets.DOCKER_USERNAME }}
+  password: ${{ secrets.DOCKER_PASSWORD }}
+  dockerfile: Dockerfile
+  build_context: .
+  build_args: SOME_ENV_VAR,ANOTHER_ENV_VAR
+  platform: linux/amd64
 ```
