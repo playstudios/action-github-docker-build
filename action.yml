@@ -25,6 +25,9 @@ inputs:
     required: false
     default: '.'
     description: 'Docker build context'
+  platform:
+    required: false
+    description: 'Target platform for the build (e.g. linux/amd64, linux/arm64). Passed as --platform.'
 runs:
   using: 'node16'
   main: 'lib/main.js'

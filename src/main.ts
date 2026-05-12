@@ -52,9 +52,11 @@ async function run(): Promise<void> {
   if (username && password) {
     await dockerLogin(username, password)
   }
+  const platform = core.getInput('platform')
   await dockerBuild([
     ...arg('-f', core.getInput('dockerfile')),
     ...arg('-t', tag),
+    ...(platform ? arg('--platform', platform) : []),
     ...argFromEnvArray('--build-arg', core.getInput('build_args').split(',')),
     core.getInput('build_context')
   ])
